@@ -57,6 +57,18 @@ class Settings:
     admin_bootstrap_email: str = field(default_factory=lambda: _env("ADMIN_BOOTSTRAP_EMAIL").lower())
     smtp_url: str = field(default_factory=lambda: _env("SMTP_URL"))
     catalog_path: str = field(default_factory=lambda: _env("CATALOG_PATH", str(ROOT / "config" / "catalog.json")))
+    # "Continue with Google": OFF unless BOTH the client id and the client secret are set. The secret is never logged.
+    google_client_id: str = field(default_factory=lambda: _env("GOOGLE_CLIENT_ID").strip())
+    google_client_secret: str = field(default_factory=lambda: _env("GOOGLE_CLIENT_SECRET").strip(), repr=False)
+    google_redirect_uri: str = field(default_factory=lambda: _env("GOOGLE_REDIRECT_URI").strip())
+
+    def __post_init__(self) -> None:
+        if not self.google_redirect_uri:
+            self.google_redirect_uri = f"{self.base_url.rstrip('/')}/api/auth/google/callback"
+
+    @property
+    def google_enabled(self) -> bool:
+        return bool(self.google_client_id and self.google_client_secret)
 
     @property
     def secure_cookies(self) -> bool:
