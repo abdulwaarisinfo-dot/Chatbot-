@@ -1,0 +1,19 @@
+# Load test 2026-12-03 00:40:11 (fake providers; our code only)
+
+1. 40 users x 5 concurrent chats = 200 requests in 3.88s (51 req/s); p50 3267 ms, p95 3717 ms, max 3816 ms
+   statuses: [200]; completed with 'done': 200
+PASS  every response is 200 or a clean 429 (no 5xx)
+PASS  at least one chat per user completed (200 of 200)
+PASS  no negative balances, no stuck pending reservations
+PASS  usage_events rows (200) cover every completed chat
+PASS  double-spend: balance 0, charged 9, started 9 (balance = 9 - charged, never negative)
+PASS  only affordable chats completed (3)
+3. 7-turn conversation with ~7.5K-char turns (history trimmed to cap): p95 41 ms
+PASS  large-history chat stays under 5 s (fake provider)
+4. 60 failed logins from one IP: 30 x 401, 30 x 429
+PASS  login flood is rate limited with 429 and never 5xx
+5. 12 simultaneous uploads (~96 KB): statuses [201, 201, 201, 201, 201, 201, 201, 201, 201, 201, 201, 201] in 0.37s
+PASS  uploads are 201, or a clean 429/503 under load (never 500)
+PASS  mixed storm of 90 requests: no exceptions, no 5xx
+PASS  final ledger invariants hold for every load user
+PASS  no 'database is locked' or server_error events recorded

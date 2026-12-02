@@ -1,0 +1,40 @@
+# Prometheus alerting rules for the metrics Mosaic exports (names verified against app/ at authoring time). STATUS: IMPLEMENTED, NOT loaded into a real Prometheus.
+groups:
+  - name: mosaic
+    rules:
+      - alert: MosaicLedgerMismatch
+        expr: reconcile_open_mismatches > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "A user balance differs from the ledger. Never auto-correct: investigate (docs/FINANCIAL_POLICY_AND_REVIEW.md)."}
+      - alert: MosaicReconcileStopped
+        expr: time() - reconcile_last_run_timestamp > 3600
+        for: 10m
+        labels: {severity: error}
+        annotations: {summary: "Financial reconciliation has not run for an hour."}
+      - alert: MosaicMaintenanceStale
+        expr: time() - maintenance_last_success_timestamp > 7200
+        for: 10m
+        labels: {severity: error}
+        annotations: {summary: "A maintenance job has not succeeded for two hours."}
+      - alert: MosaicStorageDeletionBacklog
+        expr: storage_tombstones_oldest_age_seconds > 3600
+        for: 10m
+        labels: {severity: error}
+        annotations: {summary: "Deleted-file cleanup is stalled (S3 unreachable or refusing deletes)."}
+      - alert: MosaicWebhookFailures
+        expr: increase(webhook_failures_total[15m]) > 3
+        labels: {severity: error}
+        annotations: {summary: "Payment webhooks are being rejected: customers may be paying without access."}
+      - alert: MosaicSettlementErrors
+        expr: increase(credit_settlement_errors_total[15m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: "Credit settlement failed: a request may have been served without being charged correctly."}
+      - alert: MosaicAlertDeliveryFailing
+        expr: increase(alert_webhook_failures_total[1h]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "The alert webhook itself is failing: alerts are not reaching a person."}
+      - alert: MosaicQueryOnEventLoop
+        expr: increase(db_tx_on_event_loop_total[15m]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "A database transaction ran on the event loop (a regression: it blocks every request)."}

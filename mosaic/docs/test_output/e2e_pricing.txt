@@ -1,0 +1,10 @@
+PASS desktop chat prices equal backend minimums
+PASS desktop cost line says minimum and usage-based
+PASS desktop explanation lists reservation, refund, insufficient balance
+PASS desktop compare chips and total use backend minimums
+PASS desktop disclosure focusable
+PASS mobile chat prices equal backend minimums
+PASS mobile cost line says minimum and usage-based
+PASS mobile explanation lists reservation, refund, insufficient balance
+PASS mobile compare chips and total use backend minimums
+PASS mobile disclosure focusable

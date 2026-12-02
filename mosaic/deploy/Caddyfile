@@ -1,0 +1,12 @@
+{$STAGING_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 30MB
+	}
+	header -Server
+	# staging must never be indexed
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy app:8000 {
+		flush_interval -1   # required so SSE token streams are not buffered
+	}
+}

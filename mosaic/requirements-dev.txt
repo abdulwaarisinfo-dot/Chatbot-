@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.1.1
+mypy==2.3.1
+ruff==0.16.9
+playwright==1.63.0   # browser tests (tests/e2e*.js use the node package of the same name; `playwright install chromium` once)

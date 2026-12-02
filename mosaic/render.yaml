@@ -1,0 +1,37 @@
+# Render Blueprint for the managed-PaaS option (docs/HOSTING.md). STATUS: IMPLEMENTED, NOT DEPLOYED, NOT VALIDATED against Render (no account used).
+# Secrets (sync: false) are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: mosaic
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard            # 1 CPU / 2 GB. "starter" (512 MB) is too small for document parsing; confirm current plan names and prices on render.com
+    region: frankfurt
+    healthCheckPath: /api/health
+    numInstances: 1           # do NOT raise: rate limits and the maintenance loop are per process (docs/HOSTING.md)
+    envVars:
+      - {key: APP_ENV, value: production}
+      - {key: TRUSTED_PROXY_HOPS, value: "1"}
+      - {key: STORAGE_BACKEND, value: s3}
+      - {key: ADMIN_REQUIRE_MFA, value: "true"}
+      - {key: APP_BASE_URL, sync: false}
+      - {key: MONGODB_URI, sync: false}
+      - {key: MONGODB_DB, value: mosaic}
+      - {key: S3_BUCKET, sync: false}
+      - {key: S3_REGION, sync: false}
+      - {key: S3_ACCESS_KEY_ID, sync: false}
+      - {key: S3_SECRET_ACCESS_KEY, sync: false}
+      - {key: SMTP_URL, sync: false}
+      - {key: MAIL_FROM, sync: false}
+      - {key: MFA_ENCRYPTION_KEY, sync: false}
+      - {key: ALERT_WEBHOOK_URL, sync: false}
+      - {key: METRICS_TOKEN, sync: false}
+      - {key: BILLING_PROVIDER, value: polar}
+      - {key: POLAR_SERVER, value: sandbox}
+      - {key: POLAR_ACCESS_TOKEN, sync: false}
+      - {key: POLAR_PRODUCT_MAP, sync: false}
+      - {key: BILLING_WEBHOOK_SECRET, sync: false}
+      - {key: OPENAI_API_KEY, sync: false}
+      - {key: ANTHROPIC_API_KEY, sync: false}
+      - {key: GEMINI_API_KEY, sync: false}
+      - {key: DEEPSEEK_API_KEY, sync: false}

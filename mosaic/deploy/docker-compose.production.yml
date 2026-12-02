@@ -1,0 +1,28 @@
+# Single-VPS production stack: the app + Caddy (automatic HTTPS). MongoDB is Atlas and files are in S3, so this host holds NO data and can be rebuilt in minutes.
+# STATUS: IMPLEMENTED, UNTESTED (no Docker daemon in the authoring sandbox).  Usage on the server:
+#   cp deploy/production.env.example deploy/production.env && $EDITOR deploy/production.env
+#   export APP_DOMAIN=app.example.com && docker compose -f deploy/docker-compose.production.yml up -d --build
+#   curl -fsS https://$APP_DOMAIN/api/health && deploy/smoke.sh https://$APP_DOMAIN
+services:
+  app:
+    build: ..
+    env_file: production.env
+    restart: unless-stopped
+    expose: ["8000"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "5"}}
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?set APP_DOMAIN}
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  caddy-data:

@@ -1,0 +1,25 @@
+# Staging stack: app + Caddy (automatic HTTPS). UNTESTED here (no Docker daemon). Costs: one small VPS + a domain.
+# Usage on the server:  cp deploy/staging.env.example deploy/staging.env  (fill in)  &&  docker compose -f deploy/docker-compose.staging.yml up -d --build
+services:
+  app:
+    build: ..
+    env_file: staging.env
+    environment:
+      TRUSTED_PROXY_HOPS: "1"       # Caddy is the one proxy we operate
+    volumes:
+      - mosaic-data:/data
+    restart: unless-stopped
+    expose: ["8000"]
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    environment:
+      STAGING_DOMAIN: ${STAGING_DOMAIN:?set STAGING_DOMAIN}
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  mosaic-data:
+  caddy-data:

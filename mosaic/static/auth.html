@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0e10"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in - Mosaic</title><meta name="description" content="Sign in or create your Mosaic account.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/app.css"></head>
+<body><main class="card"><a class="brand" href="/"><svg class="ic"><use href="/static/icons.svg#columns"/></svg>Mosaic</a>
+<h1 id="title">Sign in</h1>
+<form id="f" novalidate>
+<div id="emailRow"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+<div id="pwRow"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+<div id="mfaRow" class="hide"><label for="mfa">Authentication code</label><input id="mfa" inputmode="numeric" autocomplete="one-time-code" maxlength="32" aria-describedby="mfaHelp"><p class="small muted" id="mfaHelp">Enter the 6-digit code from your authenticator app, or a recovery code.</p></div>
+<p class="small muted hide" id="hint">Use at least 10 characters.</p>
+<p class="err" id="err" role="alert"></p><p class="okmsg" id="ok" role="status"></p>
+<button class="btn primary" id="go">Continue</button></form>
+<p class="small" id="links"></p></main><script src="/static/auth.js"></script></body></html>

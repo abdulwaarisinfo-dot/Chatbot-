@@ -1,0 +1,6 @@
+PASS wrong enrolment code refused
+PASS enrolled, 8 recovery codes shown once
+PASS login asks for the code and moves focus to it
+PASS wrong login code refused, error announced via role=alert
+PASS correct code signs in
+PASS recovery code signs in

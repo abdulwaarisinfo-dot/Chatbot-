@@ -1,0 +1,145 @@
+{
+ "_note": "Model IDs and credit costs are configuration, not code. Verify model IDs against each provider's current docs before launch. Credit cost = credits charged per request (flat, reserved up front, never exceeded). Admin can disable models at runtime.",
+ "models": [
+  {
+   "id": "openai:gpt-main",
+   "provider": "openai",
+   "label": "OpenAI",
+   "credits": 3,
+   "min_plan": "free",
+   "api_model_env": "OPENAI_MODEL_MAIN",
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 1.0,
+     "cached_input": 0.1,
+     "output": 2.0,
+     "note": "TEST PRICES - round numbers so tests can check arithmetic by hand"
+    }
+   ],
+   "context_window": 100000,
+   "max_output": 8000,
+   "capabilities": {
+    "streaming": true
+   },
+   "verified_on": "test"
+  },
+  {
+   "id": "anthropic:claude-main",
+   "provider": "anthropic",
+   "label": "Claude",
+   "credits": 3,
+   "min_plan": "free",
+   "api_model_env": "ANTHROPIC_MODEL_MAIN",
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 1.0,
+     "cached_input": 0.1,
+     "output": 2.0,
+     "note": "TEST PRICES - round numbers so tests can check arithmetic by hand"
+    }
+   ],
+   "context_window": 100000,
+   "max_output": 8000,
+   "capabilities": {
+    "streaming": true
+   },
+   "verified_on": "test"
+  },
+  {
+   "id": "gemini:gemini-main",
+   "provider": "gemini",
+   "label": "Gemini",
+   "credits": 2,
+   "min_plan": "free",
+   "api_model_env": "GEMINI_MODEL_MAIN",
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 1.0,
+     "cached_input": 0.1,
+     "output": 2.0,
+     "note": "TEST PRICES - round numbers so tests can check arithmetic by hand"
+    }
+   ],
+   "context_window": 100000,
+   "max_output": 8000,
+   "capabilities": {
+    "streaming": true
+   },
+   "verified_on": "test"
+  },
+  {
+   "id": "deepseek:deepseek-main",
+   "provider": "deepseek",
+   "label": "DeepSeek",
+   "credits": 1,
+   "min_plan": "free",
+   "api_model_env": "DEEPSEEK_MODEL_MAIN",
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 1.0,
+     "cached_input": 0.1,
+     "output": 2.0,
+     "note": "TEST PRICES - round numbers so tests can check arithmetic by hand"
+    }
+   ],
+   "context_window": 100000,
+   "max_output": 8000,
+   "capabilities": {
+    "streaming": true
+   },
+   "verified_on": "test"
+  }
+ ],
+ "plans": {
+  "free": {
+   "label": "Free",
+   "price_usd": 0,
+   "monthly_credits": 30,
+   "compare": false,
+   "documents": false,
+   "projects": false,
+   "max_compare_models": 1,
+   "max_upload_mb": 0,
+   "daily_requests": 30
+  },
+  "pro": {
+   "label": "Pro",
+   "price_usd": 9,
+   "monthly_credits": 600,
+   "compare": true,
+   "documents": true,
+   "projects": true,
+   "max_compare_models": 3,
+   "max_upload_mb": 10,
+   "daily_requests": 300
+  },
+  "ultimate": {
+   "label": "Ultimate",
+   "price_usd": 19,
+   "monthly_credits": 1500,
+   "compare": true,
+   "documents": true,
+   "projects": true,
+   "max_compare_models": 3,
+   "max_upload_mb": 25,
+   "daily_requests": 600
+  }
+ },
+ "document_question_extra_credits": 1,
+ "economics": {
+  "credit_value_usd": 0.002,
+  "markup": 1.5,
+  "synthesis_typical": {
+   "input_tokens": 3200,
+   "output_tokens": 900
+  },
+  "chat_typical": {
+   "input_tokens": 3500,
+   "output_tokens": 2100
+  }
+ }
+}

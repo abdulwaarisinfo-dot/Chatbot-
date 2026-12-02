@@ -1,0 +1,97 @@
+{
+ "when": "2026-12-02T21:22:26.875Z",
+ "vendors": "SIMULATED",
+ "results": [
+  {
+   "id": "E01",
+   "feature": "Verification",
+   "desc": "sign-up asks to confirm the e-mail and does not sign in; login is refused with a resend option",
+   "result": "PASS",
+   "evidence": "signup text: Check your email for a link to confirm your address. It expires in 24 hours."
+  },
+  {
+   "id": "E02",
+   "feature": "Verification",
+   "desc": "the confirmation link in the (logged) e-mail verifies the account and login then works",
+   "result": "PASS",
+   "evidence": "verified, signed in"
+  },
+  {
+   "id": "E03",
+   "feature": "Verification",
+   "desc": "the same link cannot be used twice",
+   "result": "PASS",
+   "evidence": "second use: This confirmation link is invalid or has expired. Request a new one from the sign-in page."
+  },
+  {
+   "id": "E04",
+   "feature": "Password reset",
+   "desc": "forgot -> e-mailed link -> new password works, old password does not, old session is signed out",
+   "result": "PASS",
+   "evidence": "old password 401, new password 200, pre-existing session now 401"
+  },
+  {
+   "id": "E05",
+   "feature": "Non-Latin text",
+   "desc": "Urdu text is stored, shown and sent to the model intact",
+   "result": "PASS",
+   "evidence": "round trip identical, incl. after reload; bubble and sidebar title laid out right-to-left"
+  },
+  {
+   "id": "E06",
+   "feature": "Markdown safety",
+   "desc": "script/HTML typed into a message is shown as text, never executed",
+   "result": "PASS",
+   "evidence": "no execution, no raw <img>"
+  },
+  {
+   "id": "E07",
+   "feature": "Double submit",
+   "desc": "pressing Enter twice quickly sends one request, not two",
+   "result": "PASS",
+   "evidence": "one request, one bubble"
+  },
+  {
+   "id": "E08",
+   "feature": "Stale tab",
+   "desc": "deleting a conversation in one tab then sending from another tab fails gracefully",
+   "result": "PASS",
+   "evidence": "message: Conversation not found."
+  },
+  {
+   "id": "E09",
+   "feature": "Model lock",
+   "desc": "free user sees Pro-only models locked in the selector and cannot pick them",
+   "result": "PASS",
+   "evidence": "4 of 8 options locked; default model openai:gpt-6-luna"
+  },
+  {
+   "id": "E10",
+   "feature": "Credits",
+   "desc": "with 0 credits sending is blocked with a clear message; with just enough it works and never goes negative",
+   "result": "PASS",
+   "evidence": "0 credits: blocked with \"This needs at least 1 credit and you have 0.\"; 1 credit: reply delivered, balance 0 (never negative)"
+  },
+  {
+   "id": "E11",
+   "feature": "Sessions",
+   "desc": "logout on one device keeps the other signed in; a stolen copy of the logged-out cookie is refused by the server",
+   "result": "PASS",
+   "evidence": "device 2 still 200; replay of device 1 cookie after logout -> 401"
+  },
+  {
+   "id": "E12",
+   "feature": "Rate limiting",
+   "desc": "repeated wrong passwords get a clear \"try again later\" answer, not a crash",
+   "result": "PASS",
+   "evidence": "throttle message: Too many attempts. Wait a few minutes and try again."
+  },
+  {
+   "id": "E13",
+   "feature": "Console",
+   "desc": "no uncaught JavaScript errors",
+   "result": "PASS",
+   "evidence": "none"
+  }
+ ]
+}

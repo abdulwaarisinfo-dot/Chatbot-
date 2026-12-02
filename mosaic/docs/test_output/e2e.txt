@@ -1,0 +1,26 @@
+PASS desktop landing renders, no overflow
+PASS desktop signup -> app
+PASS desktop streamed chat response
+PASS desktop credits deducted 30->27
+PASS desktop compare gated for free plan
+PASS desktop conversation persisted in sidebar
+PASS desktop usage page
+PASS desktop custom 404
+PASS tablet landing renders, no overflow
+PASS tablet signup -> app
+PASS tablet streamed chat response
+PASS tablet credits deducted 30->27
+PASS tablet compare gated for free plan
+PASS tablet conversation persisted in sidebar
+PASS tablet usage page
+PASS tablet custom 404
+PASS mobile landing renders, no overflow
+PASS mobile signup -> app
+PASS mobile streamed chat response
+PASS mobile credits deducted 30->27
+PASS mobile sidebar opens/closes, no overflow
+PASS mobile compare gated for free plan
+PASS mobile conversation persisted in sidebar
+PASS mobile usage page
+PASS mobile custom 404
+25 browser checks passed

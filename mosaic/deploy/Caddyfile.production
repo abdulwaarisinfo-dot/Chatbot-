@@ -1,0 +1,14 @@
+{$APP_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 30MB
+	}
+	header -Server
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	reverse_proxy app:8000 {
+		flush_interval -1   # required so SSE token streams are not buffered
+		transport http {
+			response_header_timeout 300s   # a long model answer must not be cut by the proxy
+		}
+	}
+}

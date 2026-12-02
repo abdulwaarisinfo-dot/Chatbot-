@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0e10"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mosaic - One workspace. Every AI model. Better work.</title>
+<meta name="description" content="Chat with leading AI models in one place, compare their answers side by side, and merge them into one answer. Start free.">
+<meta property="og:title" content="Mosaic - One workspace. Every AI model."><meta property="og:description" content="Compare answers from leading AI models side by side and synthesize the best one."><meta property="og:type" content="website">
+<link rel="canonical" href="/"><link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="brand" href="/"><svg class="ic"><use href="/static/icons.svg#columns"/></svg>Mosaic</a>
+<nav class="links" aria-label="Main"><a class="plain" href="#compare">Compare</a><a class="plain" href="#pricing">Pricing</a><a class="plain" href="#faq">FAQ</a><a class="plain" href="/login">Log in</a><a class="btn primary" href="/signup">Start for free</a></nav></header>
+<main>
+<section class="hero"><h1>One workspace. Every AI model. Better work.</h1>
+<p>Ask once and see how different AI models answer. Pick the best response, or have Mosaic merge them into a single answer. No API keys, no setup.</p>
+<p class="row"><a class="btn primary" href="/signup">Start for free</a><span class="small muted">Free plan included. No card required.</span></p>
+<div class="demo" role="img" aria-label="Illustration of three model answers shown side by side"><div class="bar">Illustration: one prompt, several answers side by side</div>
+<div class="cols"><div class="col"><b>Model A</b><span class="muted">Answer appears here and streams in as it is written.</span></div><div class="col"><b>Model B</b><span class="muted">Each model has its own loading state, so one slow model never blocks the others.</span></div><div class="col"><b>Model C</b><span class="muted">If a model fails, the rest still appear and you are not charged for the failure.</span></div></div></div></section>
+<section class="block" id="models"><h2>Supported models</h2><p class="muted">Mosaic connects to model providers through their official APIs. Currently available:</p><p id="providers" class="row small"><span class="muted">Loading...</span></p></section>
+<section class="block" id="compare"><h2>How comparison works</h2><div class="grid">
+<div class="cell"><h3>1. Ask once</h3><p class="muted">Write one prompt and choose two or three models.</p></div>
+<div class="cell"><h3>2. Read side by side</h3><p class="muted">Answers stream in parallel. Copy, regenerate, or select the one you prefer.</p></div>
+<div class="cell"><h3>3. Synthesize</h3><p class="muted">Ask for one merged answer that notes where the models agree and differ. It is an AI summary, not verified research.</p></div></div></section>
+<section class="block"><h2>Why one workspace</h2><div class="grid">
+<div class="cell"><h3>Different strengths</h3><p class="muted">Models disagree and fail in different ways. Seeing several answers makes weak ones easier to spot.</p></div>
+<div class="cell"><h3>Chat with documents</h3><p class="muted">Upload PDF, TXT or DOCX files on paid plans and ask questions. Only relevant passages are sent to the model.</p></div>
+<div class="cell"><h3>Clear costs</h3><p class="muted">Every model shows its credit cost before you send. Failed requests are refunded automatically.</p></div></div></section>
+<section class="block" id="pricing"><h2>Pricing</h2><p class="muted small">Usage is measured in credits. Allowances reset monthly. Prices are introductory and may change.</p><div class="grid" id="plans"></div></section>
+<section class="block" id="faq"><h2>Questions</h2>
+<details><summary>Is my data used to train models?</summary><p class="muted">Mosaic does not use your conversations to train models. Your prompts are sent to the AI providers you choose in order to generate answers, and each provider handles that data under its own terms. See the <a href="/privacy">privacy policy</a>.</p></details>
+<details><summary>What happens if a model fails?</summary><p class="muted">You are not charged for requests that produce no output. In a comparison, the other models still answer.</p></details>
+<details><summary>Can I delete my data?</summary><p class="muted">Yes. You can delete conversations and files at any time, and delete your account from settings.</p></details>
+<details><summary>How do I pay?</summary><p class="muted">Online payment is not enabled yet. Paid plans are currently activated by the Mosaic team.</p></details></section>
+</main>
+<footer><span>Mosaic</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a></footer>
+</div><script src="/static/landing.js"></script></body></html>

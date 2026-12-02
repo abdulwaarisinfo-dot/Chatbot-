@@ -1,0 +1,17 @@
+PASS desktop two conversations listed
+PASS desktop search finds a conversation by message text (title does not contain the term)
+PASS desktop search with no hits shows "No matches"
+PASS desktop archive removes it from the active list only
+PASS desktop archived view shows archived conversation
+PASS desktop unarchive restores it to the active list
+PASS desktop database archived flag is 0 after unarchive
+PASS desktop JSON export downloads, parses, contains both conversations, no password material
+PASS admin finance panel shows MEASURED / ESTIMATE / NOT RECORDED labels and no invented revenue
+PASS mobile two conversations listed
+PASS mobile search finds a conversation by message text (title does not contain the term)
+PASS mobile search with no hits shows "No matches"
+PASS mobile archive removes it from the active list only
+PASS mobile archived view shows archived conversation
+PASS mobile unarchive restores it to the active list
+PASS mobile database archived flag is 0 after unarchive
+PASS mobile JSON export downloads, parses, contains both conversations, no password material

@@ -1,0 +1,1 @@
+PASS accessibility audit: no findings on landing, auth, legal, chat, compare, usage, docs, settings, admin; desktop + mobile

@@ -1,0 +1,442 @@
+{
+ "_note": "Catalogue v2. Every number is from the vendor page listed in `sources` on verified_on. null = not published/verified; cost code then assumes the full input price for cached tokens. Prices are USD per 1M tokens. Re-verify before editing.",
+ "schema_version": 2,
+ "economics": {
+  "credit_value_usd": 0.002,
+  "markup": 1.5,
+  "reserve_safety_margin": 1.25,
+  "synthesis_typical": {
+   "input_tokens": 3200,
+   "output_tokens": 900
+  },
+  "chat_typical": {
+   "input_tokens": 3500,
+   "output_tokens": 1500,
+   "note": "700 visible + ~2x thinking, capped by MAX_OUTPUT_TOKENS=1500"
+  }
+ },
+ "models": [
+  {
+   "id": "openai:gpt-6-luna",
+   "provider": "openai",
+   "label": "GPT-6 Luna",
+   "api_model": "gpt-6-luna",
+   "api_model_env": "OPENAI_MODEL_LUNA",
+   "min_plan": "free",
+   "credits": 1,
+   "context_window": 1050000,
+   "max_output": 128000,
+   "capabilities": {
+    "input": [
+     "text",
+     "image"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 0.1,
+     "cached_input": 0.01,
+     "cache_write": 0.125,
+     "output": 0.5,
+     "long_context": {
+      "threshold_input_tokens": 272000,
+      "input": 0.2,
+      "cached_input": 0.02,
+      "cache_write": 0.25,
+      "output": 0.75
+     },
+     "note": "start date not published; long-context tier (over 272K input tokens: 2x input/cache, 1.5x output for the whole request) per developers.openai.com/api/docs/models/gpt-6-luna, 2026-12-02"
+    }
+   ],
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://platform.openai.com/docs/models/compare"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "openai:gpt-6.1-sol",
+   "provider": "openai",
+   "label": "GPT-6.1 Sol",
+   "api_model": "gpt-6.1-sol",
+   "api_model_env": "OPENAI_MODEL_SOL",
+   "min_plan": "pro",
+   "credits": 17,
+   "context_window": 1050000,
+   "max_output": 128000,
+   "capabilities": {
+    "input": [
+     "text",
+     "image"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 2.0,
+     "cached_input": 0.1,
+     "cache_write": 2.5,
+     "output": 10.0,
+     "long_context": {
+      "threshold_input_tokens": 272000,
+      "input": 4.0,
+      "cached_input": 0.2,
+      "cache_write": 5.0,
+      "output": 15.0
+     },
+     "note": "long-context tier per developers.openai.com/api/docs/pricing?tab=suite"
+    }
+   ],
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "https://developers.openai.com/api/docs/pricing"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "openai:gpt-6.2-sol",
+   "provider": "openai",
+   "label": "GPT-6.2 Sol",
+   "api_model": "gpt-6.2-sol",
+   "api_model_env": "OPENAI_MODEL_SOL_62",
+   "min_plan": "pro",
+   "credits": 17,
+   "context_window": 1050000,
+   "max_output": 128000,
+   "capabilities": {
+    "input": [
+     "text",
+     "image"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 2.0,
+     "cached_input": 0.1,
+     "cache_write": 2.5,
+     "output": 10.0,
+     "long_context": {
+      "threshold_input_tokens": 272000,
+      "input": 4.0,
+      "cached_input": 0.2,
+      "cache_write": 5.0,
+      "output": 15.0
+     },
+     "note": "Standard tier: $2 in / $0.10 cached / $2.50 cache write / $10 out; requests over 272K input tokens bill input and cache rates at 2x and output at 1.5x for the whole request (developers.openai.com/api/docs/models/gpt-6.2-sol, 2026-12-02). Start date not published."
+    }
+   ],
+   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/pricing"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "anthropic:haiku-5-5",
+   "provider": "anthropic",
+   "label": "Claude Haiku 5.5",
+   "api_model": "claude-haiku-5-5",
+   "api_model_env": "ANTHROPIC_MODEL_HAIKU",
+   "min_plan": "free",
+   "credits": 1,
+   "context_window": 1000000,
+   "max_output": 128000,
+   "capabilities": {
+    "input": [
+     "text",
+     "image"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "reasoning_mode": "adaptive",
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 0.1,
+     "cached_input": 0.01,
+     "cache_write": 0.125,
+     "output": 0.5,
+     "long_context": {
+      "threshold_input_tokens": 100000,
+      "input": 0.5,
+      "cached_input": 0.05,
+      "cache_write": 0.625,
+      "output": 2.5
+     },
+     "note": "prompts over 100K tokens use the higher tier"
+    }
+   ],
+   "sources": [
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "anthropic:sonnet-5-5",
+   "provider": "anthropic",
+   "label": "Claude Sonnet 5.5",
+   "api_model": "claude-sonnet-5-5",
+   "api_model_env": "ANTHROPIC_MODEL_SONNET",
+   "min_plan": "pro",
+   "credits": 17,
+   "context_window": 1000000,
+   "max_output": 128000,
+   "capabilities": {
+    "input": [
+     "text",
+     "image"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "reasoning_mode": "adaptive",
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": "2000-01-01",
+     "input": 2.0,
+     "cached_input": 0.2,
+     "cache_write": 2.5,
+     "output": 10.0,
+     "note": "cache read price BEFORE the 2026-10-07 reduction; true start date not verified"
+    },
+    {
+     "effective_from": "2026-10-07",
+     "input": 2.0,
+     "cached_input": 0.1,
+     "cache_write": 2.5,
+     "output": 10.0,
+     "note": "cache reads cut from $0.20 to $0.10 (Claude Platform release notes, 2026-10-07)"
+    }
+   ],
+   "sources": [
+    "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "https://platform.claude.com/docs/en/release-notes/overview"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "gemini:3.5-flash-lite",
+   "provider": "gemini",
+   "label": "Gemini 3.5 Flash-Lite",
+   "api_model": "gemini-3.5-flash-lite",
+   "api_model_env": "GEMINI_MODEL_LITE",
+   "min_plan": "free",
+   "credits": 4,
+   "context_window": 1048576,
+   "max_output": 65536,
+   "capabilities": {
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 0.3,
+     "cached_input": 0.03,
+     "output": 2.5,
+     "note": "cached input $0.03/M verified 2026-12-02 on ai.google.dev/gemini-api/docs/pricing (implicit caching; the $1.00/M/hour storage fee applies only to explicit caches, which Mosaic does not create)"
+    }
+   ],
+   "sources": [
+    "https://ai.google.dev/gemini-api/docs/pricing",
+    "https://aistudio.google.com/docs/pricing",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "gemini:3.8-flash",
+   "provider": "gemini",
+   "label": "Gemini 3.8 Flash",
+   "api_model": "gemini-3.8-flash",
+   "api_model_env": "GEMINI_MODEL_FLASH",
+   "min_plan": "pro",
+   "credits": 7,
+   "credits_schedule": [
+    {
+     "from": "2027-01-01",
+     "credits": 13
+    }
+   ],
+   "context_window": 1048576,
+   "max_output": 65536,
+   "capabilities": {
+    "input": [
+     "text",
+     "image",
+     "audio",
+     "video",
+     "pdf"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 0.75,
+     "cached_input": 0.075,
+     "output": 3.75,
+     "note": "introductory price through 2026-12-31; cached input $0.075/M verified 2026-12-02"
+    },
+    {
+     "effective_from": "2027-01-01",
+     "input": 1.5,
+     "cached_input": 0.15,
+     "output": 7.5,
+     "note": "standard price from 2027-01-01; no long-context tier is listed for this model (verified 2026-12-02)"
+    }
+   ],
+   "sources": [
+    "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+    "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+   ],
+   "verified_on": "2026-12-02"
+  },
+  {
+   "id": "deepseek:flash",
+   "provider": "deepseek",
+   "label": "DeepSeek Flash",
+   "api_model": "deepseek-flash",
+   "api_model_env": "DEEPSEEK_MODEL_FLASH",
+   "min_plan": "free",
+   "credits": 3,
+   "context_window": 1000000,
+   "max_output": 384000,
+   "capabilities": {
+    "input": [
+     "text"
+    ],
+    "output": [
+     "text"
+    ],
+    "reasoning": true,
+    "system_instructions": true,
+    "streaming": true,
+    "prompt_caching": true
+   },
+   "pricing_versions": [
+    {
+     "effective_from": null,
+     "input": 0.15,
+     "cached_input": 0.003,
+     "output": 0.6,
+     "peak": {
+      "hours_utc": [
+       [
+        1,
+        4
+       ],
+       [
+        6,
+        10
+       ]
+      ],
+      "weekdays_utc": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ],
+      "input": 0.3,
+      "cached_input": 0.006,
+      "output": 1.2
+     },
+     "note": "peak window prices apply 01-04 and 06-10 UTC Mon-Fri; window re-read on api-docs.deepseek.com/quick_start/pricing 2026-12-02 (01:00-04:00 and 06:00-10:00 UTC Mon-Fri). DeepSeek states Chinese public holidays are fully off-peak; we cannot know them, so cost is estimated at the peak rate on those days (conservative)"
+    }
+   ],
+   "sources": [
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+   ],
+   "verified_on": "2026-12-02"
+  }
+ ],
+ "plans": {
+  "free": {
+   "label": "Free",
+   "price_usd": 0,
+   "monthly_credits": 30,
+   "compare": false,
+   "documents": false,
+   "projects": false,
+   "max_compare_models": 1,
+   "max_upload_mb": 0,
+   "daily_requests": 30
+  },
+  "pro": {
+   "label": "Pro",
+   "price_usd": 9,
+   "monthly_credits": 600,
+   "compare": true,
+   "documents": true,
+   "projects": true,
+   "max_compare_models": 3,
+   "max_upload_mb": 10,
+   "daily_requests": 300
+  },
+  "ultimate": {
+   "label": "Ultimate",
+   "price_usd": 19,
+   "monthly_credits": 1500,
+   "compare": true,
+   "documents": true,
+   "projects": true,
+   "max_compare_models": 3,
+   "max_upload_mb": 25,
+   "daily_requests": 600
+  }
+ },
+ "document_question_extra_credits": 2
+}

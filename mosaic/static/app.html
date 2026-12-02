@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Workspace - Mosaic</title><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0e10"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<div class="app" id="app">
+<aside class="side" id="side" aria-label="Sidebar">
+ <div class="brandrow"><span class="mark" aria-hidden="true">M</span>Mosaic</div>
+ <div class="top"><div class="searchbox"><svg class="ic"><use href="/static/icons.svg#search"/></svg><input type="text" id="search" placeholder="Search conversations" aria-label="Search conversations" autocomplete="off"><kbd aria-hidden="true">&#8984;K</kbd></div>
+ <button class="btn primary" id="newChat"><svg class="ic"><use href="/static/icons.svg#plus"/></svg>New conversation</button></div>
+ <nav class="nav-items" aria-label="Sections">
+  <a class="navbtn" href="#/chat" data-v="chat"><svg class="ic"><use href="/static/icons.svg#chat"/></svg>Workspace</a>
+  <a class="navbtn" href="#/docs" data-v="docs"><svg class="ic"><use href="/static/icons.svg#file"/></svg>Documents</a>
+  <a class="navbtn" href="#/projects" data-v="projects"><svg class="ic"><use href="/static/icons.svg#folder"/></svg>Projects</a>
+  <a class="navbtn" href="#/usage" data-v="usage"><svg class="ic"><use href="/static/icons.svg#chart"/></svg>Usage and billing</a>
+  <a class="navbtn" href="#/settings" data-v="settings"><svg class="ic"><use href="/static/icons.svg#gear"/></svg>Settings</a>
+  <a class="navbtn hide" href="#/admin" data-v="admin" id="adminLink"><svg class="ic"><use href="/static/icons.svg#shield"/></svg>Admin</a>
+ </nav>
+ <div class="seclabel"><span>Conversations</span><button type="button" id="archToggle">Archived</button></div>
+ <div class="convs" id="convs" role="list"></div>
+ <div class="foot"><div class="row"><span id="credits" class="muted"></span></div></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main" id="main" aria-labelledby="pageh"></main>
+<h1 class="sr-only" id="pageh">Mosaic</h1>
+</div>
+<script src="/static/md.js"></script><script src="/static/app.js"></script></body></html>

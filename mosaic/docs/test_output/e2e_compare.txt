@@ -1,0 +1,14 @@
+PASS desktop three models streamed side by side
+PASS desktop layout columns = 3
+PASS desktop select best
+PASS desktop synthesis labelled as AI-generated
+PASS desktop credits exact: 191 credits left
+PASS desktop document upload + list
+PASS desktop executable rejected with clear message
+PASS mobile three models streamed side by side
+PASS mobile layout columns = 1
+PASS mobile select best
+PASS mobile synthesis labelled as AI-generated
+PASS mobile credits exact: 191 credits left
+PASS mobile document upload + list
+PASS mobile executable rejected with clear message

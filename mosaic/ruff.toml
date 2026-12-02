@@ -1,0 +1,14 @@
+target-version = "py313"
+line-length = 200
+extend-exclude = ["node_modules", ".mypy_cache"]
+
+[lint]
+# Correctness-oriented set. Style rules (SIM, RUF015, DTZ, BLE001, S110) are deliberately off:
+# the app catches broad exceptions at defined boundaries and uses naive epoch seconds by design.
+select = ["E4", "E7", "E9", "F", "B", "I", "UP", "RUF100"]
+ignore = ["E701", "E702", "E741", "E402", "E731", "B008", "B904", "B905", "UP045", "UP007"]
+
+[lint.per-file-ignores]
+# pytest fixtures are re-declared as parameters (F811); threads are joined inside each loop iteration (B023); throwaway unpacking in tests/tools.
+"tests/*" = ["F811", "B023", "F841", "B007", "B011", "UP031"]
+"tools/*" = ["B007", "F841", "UP031"]

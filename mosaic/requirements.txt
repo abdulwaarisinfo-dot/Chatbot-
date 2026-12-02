@@ -1,0 +1,16 @@
+# Versions that were installed and tested in the build environment (pin exactly for production).
+starlette==1.7.0
+uvicorn==0.54.0
+sse-starlette==3.4.11
+pydantic==2.13.5
+httpx2==2.13.1
+python-multipart==0.0.32
+pypdf==6.17.0
+python-docx==1.2.0
+cryptography==50.0.1  # admin MFA secret encryption (Fernet)
+anyio==4.15.1
+# MongoDB driver: the production database. dnspython (needed for Atlas mongodb+srv:// URIs) is a dependency of pymongo.
+# Range, not an exact pin, because no pymongo was installable where this file was written (no network). After the first real install run
+#   pip freeze > requirements.lock  and commit it; Dockerfile and CI should then install from requirements.lock.
+pymongo>=4.7,<5
+boto3>=1.34,<2  # S3-compatible object storage (S3Storage imports it lazily; production now refuses to boot without it when STORAGE_BACKEND=s3)

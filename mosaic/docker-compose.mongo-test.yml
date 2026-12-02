@@ -1,0 +1,23 @@
+# Disposable single-node MongoDB REPLICA SET for the real-database tests (transactions need a replica set). Local use only:
+# the port is bound to 127.0.0.1, there is no auth, and the data lives in a throwaway volume that `down -v` deletes.
+#   docker compose -f docker-compose.mongo-test.yml up -d --wait
+#   export MONGODB_TEST_URI='mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true'
+#   export MOSAIC_CONFIRM_DISPOSABLE_MONGODB=yes-this-database-is-disposable
+#   tools/run_real_mongo_tests.sh
+#   docker compose -f docker-compose.mongo-test.yml down -v
+# STATUS: UNTESTED (the authoring sandbox has no Docker daemon). If `up --wait` hangs, `docker compose logs mongo` shows why.
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
+    ports: ["127.0.0.1:27017:27017"]
+    tmpfs: ["/data/db"]            # RAM-backed: nothing persists, nothing to clean up
+    healthcheck:
+      # initiates the replica set on first run, then reports healthy only once this node is PRIMARY
+      test: >
+        mongosh --quiet --eval
+        "try { rs.status().myState === 1 ? quit(0) : quit(1) } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'127.0.0.1:27017'}]}); quit(1) }"
+      interval: 3s
+      timeout: 10s
+      retries: 30
+      start_period: 5s

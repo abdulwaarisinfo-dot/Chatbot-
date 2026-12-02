@@ -1,0 +1,231 @@
+{
+ "when": "2026-12-02T21:22:05.774Z",
+ "base": "http://127.0.0.1:8321",
+ "vendors": "SIMULATED (tools/demo_server.py)",
+ "results": [
+  {
+   "id": "A01",
+   "feature": "Landing",
+   "desc": "public page renders plans and providers, no horizontal overflow",
+   "result": "PASS",
+   "evidence": "3 plans, 8 provider chips",
+   "ms": 204
+  },
+  {
+   "id": "A02",
+   "feature": "Registration",
+   "desc": "weak password is rejected with a visible message",
+   "result": "PASS",
+   "evidence": "message: Use at least 10 characters for your password.",
+   "ms": 150
+  },
+  {
+   "id": "A03",
+   "feature": "Registration",
+   "desc": "valid sign-up lands in the app with the free allowance",
+   "result": "PASS",
+   "evidence": "plan=free credits=30",
+   "ms": 391
+  },
+  {
+   "id": "A04",
+   "feature": "Registration",
+   "desc": "duplicate e-mail does not create a second account and does not reveal which e-mails exist",
+   "result": "PASS",
+   "evidence": "visible text: An account with this email may already exist. Try signing in.",
+   "ms": 1745
+  },
+  {
+   "id": "A05",
+   "feature": "Login",
+   "desc": "logout then wrong password is refused, right password works",
+   "result": "PASS",
+   "evidence": "wrong password message: Incorrect email or password.",
+   "ms": 465
+  },
+  {
+   "id": "A06",
+   "feature": "Login",
+   "desc": "/app is protected when signed out",
+   "result": "PASS",
+   "evidence": "redirected to http://127.0.0.1:8321/login",
+   "ms": 158
+  },
+  {
+   "id": "A07",
+   "feature": "Login",
+   "desc": "password reset: forgot-password page accepts an address and answers neutrally",
+   "result": "PASS",
+   "evidence": "message: If an account exists for that email, a reset link has been sent.",
+   "ms": 182
+  },
+  {
+   "id": "A08",
+   "feature": "Model selection",
+   "desc": "selector lists exactly the models the server offers to this plan, with minimum prices",
+   "result": "PASS",
+   "evidence": "GPT-6 Luna (from 1 cr) | GPT-6.1 Sol (from 17 cr) · Pro plan | GPT-6.2 Sol (from 17 cr) · Pro plan | Claude Haiku 5.5 (from 1 cr) | Claude Sonnet 5.5 (from 17 cr) · Pro plan | Gemini 3.5 Flash-Lite (from 4 cr) | Gemini 3.8 Flash (from 7 cr) · Pro plan | DeepSeek Flash (from 3 cr)",
+   "ms": 22
+  },
+  {
+   "id": "A09",
+   "feature": "AI chat + streaming",
+   "desc": "reply streams in several increments, not one block (simulated vendor)",
+   "result": "PASS",
+   "evidence": "244 distinct partial lengths observed while streaming",
+   "ms": 21091
+  },
+  {
+   "id": "A10",
+   "feature": "AI chat",
+   "desc": "second message sees the earlier turns (conversation context is sent)",
+   "result": "PASS",
+   "evidence": "vendor received 4 messages (user, assistant, user)",
+   "ms": 934
+  },
+  {
+   "id": "A11",
+   "feature": "Credits",
+   "desc": "balance drops by the charged amount, shown consistently in the sidebar, usage page and API",
+   "result": "PASS",
+   "evidence": "spent 2 credits over 2 requests = sum of request history (2); 2 history rows",
+   "ms": 99
+  },
+  {
+   "id": "A12",
+   "feature": "History",
+   "desc": "conversation is in the sidebar and survives a full reload with both turns",
+   "result": "PASS",
+   "evidence": "4 messages restored, 1 sidebar entries",
+   "ms": 125
+  },
+  {
+   "id": "A13",
+   "feature": "AI chat",
+   "desc": "Stop button halts a long answer, partial text is kept and marked",
+   "result": "PASS",
+   "evidence": "badge shown; last request status [('stopped',)]; balance 27",
+   "ms": 843
+  },
+  {
+   "id": "A14",
+   "feature": "AI chat",
+   "desc": "vendor failure shows a readable error with Retry and the user is not charged",
+   "result": "PASS",
+   "evidence": "error shown \"This model is temporarily unavailable. Try another model.\", balance 27 -> 27",
+   "ms": 2676
+  },
+  {
+   "id": "A15",
+   "feature": "Model selection",
+   "desc": "a different model can be picked and the request is made to that model",
+   "result": "PASS",
+   "evidence": "picked deepseek:flash; ledger recorded [('deepseek:flash',)]",
+   "ms": 1370
+  },
+  {
+   "id": "A16",
+   "feature": "AI chat",
+   "desc": "Regenerate replaces the last answer",
+   "result": "PASS",
+   "evidence": "one assistant message after regenerate",
+   "ms": 863
+  },
+  {
+   "id": "A17",
+   "feature": "Library",
+   "desc": "rename, save (star), archive/unarchive, search, delete a conversation",
+   "result": "PASS",
+   "evidence": "all five operations verified in the UI and the database row is gone",
+   "ms": 5114
+  },
+  {
+   "id": "A18",
+   "feature": "Paid gating",
+   "desc": "free plan: Compare, Documents and Projects are blocked with an explanation, not an error",
+   "result": "PASS",
+   "evidence": "toast: Model comparison is available on Pro and Ultimate.",
+   "ms": 45
+  },
+  {
+   "id": "A19",
+   "feature": "Admin",
+   "desc": "make-admin via CLI, admin page loads, grants Pro to the user through the UI",
+   "result": "PASS",
+   "evidence": "user now [('pro', 518)]",
+   "ms": 1613
+  },
+  {
+   "id": "A20",
+   "feature": "Compare",
+   "desc": "choose models, ask once, answers stream side by side, pick best, synthesise (labelled AI-generated)",
+   "result": "PASS",
+   "evidence": "3 panes, credits 518 -> 512 for 3 answers + synthesis",
+   "ms": 4553
+  },
+  {
+   "id": "A21",
+   "feature": "Compare",
+   "desc": "if one vendor fails, the other answers still arrive, the failed pane offers Retry, and only successful answers are charged",
+   "result": "PASS",
+   "evidence": "2 answers + 1 error (\"This model is temporarily unavailable. Try another model.\"); charged 4 credits = sum of the completed requests; failed request charged 0",
+   "ms": 2701
+  },
+  {
+   "id": "A22",
+   "feature": "Documents",
+   "desc": "upload TXT, executable renamed .txt is refused, attach to a chat, delete",
+   "result": "PASS",
+   "evidence": "document context reached the vendor (552 chars sent); bad file refused; delete works",
+   "ms": 2458
+  },
+  {
+   "id": "A23",
+   "feature": "Projects",
+   "desc": "create, open (filter), rename, delete a project",
+   "result": "PASS",
+   "evidence": "create/open/rename/delete verified",
+   "ms": 885
+  },
+  {
+   "id": "A24",
+   "feature": "Settings",
+   "desc": "prompt-cache preference persists across reload",
+   "result": "PASS",
+   "evidence": "unchecked, reloaded, still unchecked",
+   "ms": 245
+  },
+  {
+   "id": "A25",
+   "feature": "Settings",
+   "desc": "data export downloads valid JSON with the user's conversations and no password material",
+   "result": "PASS",
+   "evidence": "valid JSON, 15667 bytes, top-level keys: exported_at,account,projects,conversations,messages,files,usage,ledger",
+   "ms": 63
+  },
+  {
+   "id": "A26",
+   "feature": "Account deletion",
+   "desc": "wrong password refused; correct password deletes account and every row; old session and login stop working",
+   "result": "PASS",
+   "evidence": "rows left per table: users=0 conversations=0 messages=0 usage_events=0 files=0 sessions=0 ledger=0; login status 401",
+   "ms": 2251
+  },
+  {
+   "id": "A27",
+   "feature": "Mobile",
+   "desc": "sign-up, chat, sidebar menu and usage work at 390 px with no horizontal overflow",
+   "result": "PASS",
+   "evidence": "no overflow; menu opens",
+   "ms": 1419
+  },
+  {
+   "id": "A28",
+   "feature": "Console",
+   "desc": "no uncaught JavaScript errors in any browser session",
+   "result": "PASS",
+   "evidence": "zero page errors / console errors",
+   "ms": 0
+  }
+ ]
+}
