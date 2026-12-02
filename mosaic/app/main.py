@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field, ValidationError
 from sse_starlette.sse import EventSourceResponse
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -38,6 +38,7 @@ from . import (
     tombstones,
 )
 from . import files as filelib
+from . import google_auth as googleauth
 from . import mfa as mfalib
 from . import storage as storage_mod
 from .config import Settings, get_settings
@@ -370,6 +371,88 @@ async def login(request: Request):
         await check_admin_mfa(s, row, d.mfa_code, email)
     token, csrf = await db.athread(start_session, s, row["id"])
     return session_response(s, dict(row), token, csrf)
+
+
+# ---------- Google sign-in (OAuth 2.0 authorization code + PKCE); OFF unless GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set ----------
+def google_or_404(s: Settings) -> None:
+    if not s.google_enabled:
+        raise err(404, "not_found", "Not found.")
+
+
+def google_redirect(s: Settings, to: str, cookie: str | None = None):
+    resp = RedirectResponse(to, status_code=302)
+    if cookie:  # short-lived, tamper-proof, HttpOnly; Lax so it is sent on Google's redirect back to us
+        resp.set_cookie(googleauth.COOKIE, cookie, max_age=googleauth.TTL_S, httponly=True, samesite="lax", secure=s.secure_cookies, path=googleauth.COOKIE_PATH)
+    else:
+        resp.delete_cookie(googleauth.COOKIE, path=googleauth.COOKIE_PATH)
+    return resp
+
+
+async def auth_providers(request: Request):
+    return ok({"google": S(request).google_enabled})
+
+
+async def google_start(request: Request):
+    s = S(request)
+    google_or_404(s)
+    if not await db.athread(security.rate_limit, s.db_path, f"google-start:{ip_of(request)}", 30, 600):
+        return google_redirect(s, "/login?error=google_failed")
+    state, verifier, challenge = googleauth.new_pkce()
+    cookie = googleauth.seal_state(s.google_client_secret, state, verifier)
+    return google_redirect(s, googleauth.authorize_url(s.google_client_id, s.google_redirect_uri, state, challenge), cookie)
+
+
+async def google_callback(request: Request):
+    s = S(request)
+    google_or_404(s)
+    if not await db.athread(security.rate_limit, s.db_path, f"google-callback:{ip_of(request)}", 30, 600):
+        return google_redirect(s, "/login?error=google_failed")
+    q = request.query_params
+    code = q.get("code")
+    if q.get("error") or not code:
+        return google_redirect(s, "/login?error=google_cancelled")
+    opened = googleauth.open_state(s.google_client_secret, request.cookies.get(googleauth.COOKIE, ""))
+    if not opened or not googleauth.state_matches(opened[0], q.get("state", "")):
+        return google_redirect(s, "/login?error=google_failed")
+    try:
+        r = await request.app.state.http.post(googleauth.TOKEN_URL, timeout=10, headers={"Accept": "application/json"}, data={
+            "grant_type": "authorization_code", "code": code, "redirect_uri": s.google_redirect_uri, "client_id": s.google_client_id,
+            "client_secret": s.google_client_secret, "code_verifier": opened[1]})
+        tok = r.json() if r.status_code == 200 else {}
+        access = tok.get("access_token") if isinstance(tok, dict) else None
+        if not isinstance(access, str) or not access:
+            raise ValueError("no access token")
+        ui = await request.app.state.http.get(googleauth.USERINFO_URL, timeout=10, headers={"Authorization": f"Bearer {access}"})
+        info = ui.json() if ui.status_code == 200 else None
+    except Exception:
+        request.app.state.log.warning("google_signin_failed", extra={"detail": "exchange"})  # never the code, token or secret
+        return google_redirect(s, "/login?error=google_failed")
+    profile, bad = googleauth.parse_userinfo(info)
+    if bad or profile is None:
+        return google_redirect(s, f"/login?error={bad or 'google_failed'}")
+    grant = s.catalog()["plans"]["free"]["monthly_credits"]
+    canon = security.canonical_email(profile["email"])
+    result = None
+    for _try in range(2):  # a concurrent first sign-in of the same person can lose the unique-key race once; the retry then finds the winner's row
+        try:
+            result = await db.atx(s.db_path, lambda c: googleauth.resolve_user(c, grant, profile, canon))
+            break
+        except Exception as e:
+            if "UNIQUE" not in str(e):
+                raise
+    if result is None:
+        return google_redirect(s, "/login?error=google_failed")
+    uid, bad = result
+    if bad or uid is None:
+        return google_redirect(s, f"/login?error={bad or 'google_failed'}")
+    token, csrf = await db.athread(start_session, s, uid)
+    with db.read(s.db_path) as c:
+        user = dict(c.execute("SELECT * FROM users WHERE id=?", (uid,)).fetchone())
+    resp = google_redirect(s, "/app")
+    for k, v in session_response(s, user, token, csrf).raw_headers:  # the exact 'sid' cookie the password login sets: one definition, no drift
+        if k == b"set-cookie":
+            resp.raw_headers.append((k, v))
+    return resp
 
 
 async def check_admin_mfa(s: Settings, row, code: str | None, email: str) -> None:
@@ -1850,7 +1933,7 @@ def create_app(settings: Settings | None = None, http_client=None) -> Starlette:
         R("/api/auth/signup", signup, methods=["POST"]), R("/api/auth/login", login, methods=["POST"]),
         R("/api/auth/logout", logout, methods=["POST"]), R("/api/auth/forgot", forgot, methods=["POST"]),
         R("/api/auth/reset", reset, methods=["POST"]),
-        R("/api/auth/verify", verify_email, methods=["POST"]), R("/api/auth/resend", resend_verification, methods=["POST"]), R("/api/me", me), R("/api/admin/metrics", admin_metrics), R("/api/admin/ops", admin_ops), R("/metrics", prometheus_metrics), R("/api/admin/mfa", mfa_status), R("/api/admin/mfa/setup", mfa_setup, methods=["POST"]), R("/api/admin/mfa/enable", mfa_enable, methods=["POST"]), R("/api/admin/mfa/disable", mfa_disable, methods=["POST"]), R("/api/me/preferences", set_preferences, methods=["PATCH"]),
+        R("/api/auth/google/start", google_start), R("/api/auth/google/callback", google_callback), R("/api/auth/providers", auth_providers), R("/api/auth/verify", verify_email, methods=["POST"]), R("/api/auth/resend", resend_verification, methods=["POST"]), R("/api/me", me), R("/api/admin/metrics", admin_metrics), R("/api/admin/ops", admin_ops), R("/metrics", prometheus_metrics), R("/api/admin/mfa", mfa_status), R("/api/admin/mfa/setup", mfa_setup, methods=["POST"]), R("/api/admin/mfa/enable", mfa_enable, methods=["POST"]), R("/api/admin/mfa/disable", mfa_disable, methods=["POST"]), R("/api/me/preferences", set_preferences, methods=["PATCH"]),
         R("/api/account", delete_account, methods=["DELETE"]), R("/api/account/export", export_account),
         R("/api/models", models_list),
         R("/api/conversations", conv_list),
