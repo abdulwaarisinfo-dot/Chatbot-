@@ -169,7 +169,13 @@ def _m10_storage_tombstones(conn: sqlite3.Connection) -> None:
     conn.execute("CREATE INDEX IF NOT EXISTS idx_tombstones_created ON storage_tombstones(created_at)")
 
 
-MIGRATIONS = [(1, _m1_email_tokens), (2, _m2_archive), (3, _m3_costs), (4, _m4_plan_source), (5, _m5_cache_writes), (6, _m6_overrun_tracking), (7, _m7_prompt_cache_pref), (8, _m8_admin_mfa), (9, _m9_ledger_kinds), (10, _m10_storage_tombstones)]
+def _m11_user_profiles(conn: sqlite3.Connection) -> None:
+    """Profile data (name, Google account id) kept out of `users`. Additive; the baseline script creates it for fresh databases, this step adds it to existing ones."""
+    conn.execute("CREATE TABLE IF NOT EXISTS user_profiles (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, full_name TEXT, google_sub TEXT UNIQUE, "
+                 "auth_provider TEXT NOT NULL DEFAULT 'password' CHECK (auth_provider IN ('password','google')), created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)")
+
+
+MIGRATIONS = [(1, _m1_email_tokens), (2, _m2_archive), (3, _m3_costs), (4, _m4_plan_source), (5, _m5_cache_writes), (6, _m6_overrun_tracking), (7, _m7_prompt_cache_pref), (8, _m8_admin_mfa), (9, _m9_ledger_kinds), (10, _m10_storage_tombstones), (11, _m11_user_profiles)]
 
 
 def _sqlite_migrate(path: str) -> None:
