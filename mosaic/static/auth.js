@@ -6,6 +6,10 @@ if (mode === 'forgot') $('pwRow').classList.add('hide');
 if (mode === 'verify') { $('pwRow').classList.add('hide'); $('emailRow').classList.add('hide'); $('go').textContent = 'Confirm my email'; }
 if (mode === 'reset') { $('emailRow').classList.add('hide'); $('password').autocomplete = 'new-password'; $('hint').classList.remove('hide'); }
 if (mode === 'signup') { $('password').autocomplete = 'new-password'; $('hint').classList.remove('hide'); }
+const gErr = { google_cancelled: 'Google sign-in was cancelled.', google_failed: 'Google sign-in failed. Please try again.', google_unverified: 'Your Google email address is not verified, so we cannot sign you in with it.', disabled: 'This account is disabled.', admin_use_password: 'Admin accounts must sign in with email and password.' };
+const gCode = new URLSearchParams(location.search).get('error');
+if (gCode && Object.prototype.hasOwnProperty.call(gErr, gCode)) $('err').textContent = gErr[gCode];
+if (mode === 'login' || mode === 'signup') fetch('/api/auth/providers').then(r => r.ok ? r.json() : {}).then(d => { if (d && d.google === true) $('gwrap').classList.remove('hide'); }).catch(() => {});
 const L = $('links');
 const link = (h, t) => { const a = document.createElement('a'); a.href = h; a.textContent = t; return a; };
 if (mode === 'login') { L.append(link('/signup', 'Create an account'), ' · ', link('/forgot', 'Forgot password?')); }
