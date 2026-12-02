@@ -199,3 +199,13 @@ CREATE TABLE IF NOT EXISTS storage_tombstones (
   last_error TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_tombstones_created ON storage_tombstones(created_at);
+
+-- Profile data kept out of users (mirrors app/schema.sql; kept in sync for the schema test).
+CREATE TABLE IF NOT EXISTS user_profiles (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  full_name TEXT,
+  google_sub TEXT UNIQUE,
+  auth_provider TEXT NOT NULL DEFAULT 'password' CHECK (auth_provider IN ('password','google')),
+  created_at BIGINT NOT NULL,
+  updated_at BIGINT NOT NULL
+);
