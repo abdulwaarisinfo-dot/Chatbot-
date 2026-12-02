@@ -830,6 +830,9 @@ def migrate(uri: str) -> None:
             coll.create_index([(c, 1) for c in cols], name="i_" + "_".join(cols))
         coll.create_index([("_rowid", 1)], unique=True, name="u__rowid")
     for t, cols in EXTRA_INDEXES:  # access paths the SQLite schema never needed (search, admin windows, reaper)
+        declared = TABLES.get(t, {}).get("index", []) + TABLES.get(t, {}).get("unique", [])
+        if any(list(d) == list(cols) for d in declared):
+            continue
         db[t].create_index([(c, 1) for c in cols], name="x_" + "_".join(cols))
     meta.update_one({"_id": "schema"}, {"$set": {"version": SCHEMA_VERSION}}, upsert=True)
 
