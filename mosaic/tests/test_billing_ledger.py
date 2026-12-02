@@ -296,7 +296,7 @@ def test_v8_database_migrates_to_v9_preserving_every_ledger_row_and_accepting_ne
     c.rollback(); c.close()
     db.migrate(p)
     c = sqlite3.connect(p)
-    assert c.execute("PRAGMA user_version").fetchone()[0] == 10
+    assert c.execute("PRAGMA user_version").fetchone()[0] == 11
     assert c.execute("SELECT id,request_id,kind,amount,status FROM ledger ORDER BY id").fetchall() == [(1, "g", "grant", 30, "complete"), (2, "r", "reserve", -3, "pending")]
     c.execute("INSERT INTO ledger(user_id,request_id,kind,amount,created_at) VALUES ('u','x','reversal',-1,1)")
     c.execute("INSERT INTO ledger(user_id,request_id,kind,amount,created_at) VALUES ('u','y','period_expire',-1,1)")
